@@ -1,3 +1,11 @@
+- version: 7.0.1.Final
+  date: '2026-12-11'
+  category: Final
+  cdi: '5.0'
+- version: 6.0.5.Final
+  date: '2026-12-11'
+  category: Final
+  cdi: '4.1'
 - version: 7.0.0.Final
   date: '2026-09-25'
   category: Final

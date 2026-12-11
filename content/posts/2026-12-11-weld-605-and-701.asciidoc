@@ -1,0 +1,39 @@
+---
+layout: post
+title: Weld 6.0.5.Final and 7.0.1.Final
+author: Matej Novotny
+description: Both releases fix priority handling and OSGi packaging and reduce work at startup. Weld 6 also picks up fixes already available in Weld 7.
+tags: [release]
+---
+:linkattrs:
+
+Weld Core 7.0.1.Final (CDI 5.0) and 6.0.5.Final (CDI 4.1) are now available.
+
+== Weld 7.0.1.Final
+
+Changes since 7.0.0.Final include the following fixes and startup improvements.
+
+* Weld does less repeated work during startup. When an extension observes types with `@WithAnnotations`, Weld reuses the results of annotation searches. It also avoids repeatedly scanning all methods of a type when determining which methods it overrides. link:https://github.com/weld/core/issues/3582[#3582]
+* Synthetic beans that share a bean class can now have independent priorities. This matters for extensions that register synthetic alternatives or synthetic reserve beans using the same implementation class. link:https://github.com/weld/core/issues/3541[#3541]
+* Observers with widely separated priorities now run in the correct order, even at the extremes of the integer range. link:https://github.com/weld/core/issues/3574[#3574]
+* The Weld OSGi bundle now includes module service descriptors, including the provider for EJB integration. link:https://github.com/weld/core/issues/3585[#3585]
+
+== Weld 6.0.5.Final
+
+If you are upgrading from 6.0.4.Final, this release includes the following changes.
+
+* Weld does less repeated work during startup. When an extension observes types with `@WithAnnotations`, Weld reuses the results of annotation searches. It also avoids repeatedly scanning all methods of a type when determining which methods it overrides. link:https://github.com/weld/core/issues/3582[#3582]
+* Synthetic beans that share a bean class can now have independent priorities. This matters for extensions that register several synthetic alternatives using the same implementation class. link:https://github.com/weld/core/issues/3541[#3541]
+* Observers with widely separated priorities now run in the correct order, even at the extremes of the integer range. link:https://github.com/weld/core/issues/3574[#3574]
+* The Weld OSGi bundle now includes module service descriptors, including the provider for EJB integration. link:https://github.com/weld/core/issues/3585[#3585]
+* Injection points can use a lower-bounded wildcard with `Event`, such as `Event<? super Widget>`, and an upper-bounded wildcard with `Instance`, such as `Instance<? extends Widget>`. link:https://github.com/weld/core/issues/3362[#3362]
+* Weld retains fewer dependent instances in the creational context when they require no destruction work. For example, a method interceptor alone no longer causes Weld to retain an otherwise eligible instance. link:https://github.com/weld/core/pull/3315[#3315]
+* A proxied method with a generic return type can now return `this` without throwing `ClassCastException`. link:https://github.com/weld/core/pull/3316[#3316]
+* On the Java module path, Weld also ensures the proxy target module can read the Weld modules it needs. link:https://github.com/weld/core/pull/3281[#3281]
+* Extension authors get the expected `ProcessSyntheticAnnotatedType` event for types added through configurators. link:https://github.com/weld/core/pull/3298[#3298]
+* In Weld SE, `Weld.addExtensions()` now reports failures to instantiate an extension. link:https://github.com/weld/core/pull/3300[#3300]
+* The reference guide now shows how to restrict bean discovery in an archive using Weld-specific include and exclude filters in `beans.xml`. link:https://github.com/weld/core/issues/3424[#3424]
+
+&#91; link:/get-started/#releases-table[Download] &#93;
+&#91; link:https://github.com/weld/core/releases/tag/7.0.1.Final[Weld Core 7.0.1.Final release, window="_blank"] &#93;
+&#91; link:https://github.com/weld/core/releases/tag/6.0.5.Final[Weld Core 6.0.5.Final release, window="_blank"] &#93;
